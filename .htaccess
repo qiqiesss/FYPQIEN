@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Prevent rewrite loop if already accessing public directly
+    RewriteRule ^public/(.*)$ public/$1 [L]
+
+    # Handle legacy path aliases directly
+    RewriteRule ^FYPQIEN-main/public/(.*)$ public/$1 [L]
+    RewriteRule ^FYPQIEN/(.*)$ public/$1 [L]
+
+    # Rewrite all root and general requests internally into public/
+    RewriteCond %{REQUEST_URI} !^/public
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
